@@ -29,7 +29,7 @@ jobs:
       - name: Configure AWS Credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::480582412269:role/GitHubActions-EKS-Deploy
+          role-to-assume: arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPowerUser
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Login to Amazon ECR
