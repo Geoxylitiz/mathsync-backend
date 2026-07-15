@@ -27,11 +27,11 @@ jobs:
         uses: imranismail/setup-kustomize@v2
 
 
-      - name: Debug GitHub Context
+      - name: Debug OIDC token claims
         run: |
-          echo "Repository: ${{ github.repository }}"
-          echo "Ref: ${{ github.ref }}"
-          echo "Actor: ${{ github.actor }}"
+          curl -sSL -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+          "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" | \
+          jq -R 'split(".") | .[1] | @base64d | fromjson'
 
 
       - name: Configure AWS Credentials (OIDC)
