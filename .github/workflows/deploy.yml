@@ -61,7 +61,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Geoxylitiz/mathsync-gitops
-          token: ${{ secrets.PAT_TOKEN }}
+          token: ${{ secrets.PAT_SECRET }}
           path: gitops
 
       - name: Install Kustomize
