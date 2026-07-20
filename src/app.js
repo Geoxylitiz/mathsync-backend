@@ -23,6 +23,8 @@ import quizRouter from './routers/quiz.routes.js';
 import quizSubmissionRouter from './routers/quiz.submission.route.js';
 import gameSubmissionRouter from './routers/game.submission.route.js';
 import { setupSwagger } from './config/swagger.js';
+import prometheusMiddleware from './middlewares/prometheus.middleware.js';
+import { register } from './config/prometheus.js';
 
 const app = express();
 
@@ -32,12 +34,14 @@ const app = express();
 
 //middlewares
 //app.use(cors());
+
 app.use(cors({
     origin:[FRONTEND_URL, 'http://localhost:8081'],
     credentials: true
 }));
 app.use(express.json());    
 app.use(express.urlencoded({ extended: false }));
+app.use(prometheusMiddleware);
 app.use(cookieParser());
 //app.use(arcjetMiddleware)
 
@@ -67,6 +71,15 @@ app.get('/health', (req, res) => {
 app.get('/ready', (req, res) => {
     res.status(200).json({ ready: true });
 })
+
+//MONITORING
+app.get("/metrics", async (req, res) => {
+
+    res.set("Content-Type", register.contentType);
+
+    res.end(await register.metrics());
+
+});
 
 setupSwagger(app);
 app.use(errorHandler)
