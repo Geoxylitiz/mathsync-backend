@@ -36,10 +36,10 @@ const app = express();
 //app.use(cors());
 
 app.use(cors({
-    origin:[FRONTEND_URL, 'http://localhost:8081'],
+    origin: ["0.0.0.0", FRONTEND_URL, 'http://localhost:8081', "*"],
     credentials: true
 }));
-app.use(express.json());    
+app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(prometheusMiddleware);
 app.use(cookieParser());
@@ -47,10 +47,10 @@ app.use(cookieParser());
 
 
 //ROUTEs
-app.use('/api/v1/auth',authRouter);
-app.use('/api/v1/users',userRouter);
+app.use('/api/v1/auth', authRouter);
+app.use('/api/v1/users', userRouter);
 app.use('/api/v1/classrooms', classroomRouter);
-app.use('/api/v1/lessons', lessonRouter ) 
+app.use('/api/v1/lessons', lessonRouter)
 app.use('/api/v1/games', gamesRouter);
 app.use('/api/v1/announcements', announcementRouter);
 app.use('/api/v1/images', imageRouter);
